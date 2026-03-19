@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost Item Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 TrackItBack </h1>
+        <div class="form">
+            <input type="text" id="name" placeholder="Item Name">
+            <input type="text" id="description" placeholder="Description">
+            <input type="text" id="contact" placeholder="Contact Info">
+            <input type="file" id="image" accept="image/*">
+            <button onclick="reportItem()">📢 Report Item</button>
+        </div>
+        <h2>📝 Reported Items</h2>
+        <div id="itemsList"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 20px;
+    text-align: center;
+    background-color: #f8f9fa;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.form input {
+    display: block;
+    width: 100%;
+    margin: 5px 0;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    padding: 10px 15px;
+    background: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #0056b3;
+}
+
+#itemsList div {
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-top: 10px;
+    background: #f1f1f1;
+    border-radius: 5px;
+}
+
+#itemsList img {
+    max-width: 100px;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+let items = [];
+let items = [];
+
+function reportItem() {
+    let name = document.getElementById("name").value;
+    let description = document.getElementById("description").value;
+    let contact = document.getElementById("contact").value;
+    let imageInput = document.getElementById("image");
+
+    if (!name || !description || !contact || !imageInput.files.length) {
+        alert("⚠️ Please fill out all fields and upload an image.");
+        return;
+    }
+
+    let reader = new FileReader();
+    reader.onload = function(event) {
+        let item = { name, description, contact, image: event.target.result };
+        items.push(item);
+        displayItems();
+    };
+    reader.readAsDataURL(imageInput.files[0]);
+
+    document.getElementById("name").value = "";
+    document.getElementById("description").value = "";
+    document.getElementById("contact").value = "";
+    document.getElementById("image").value = "";
+}
+
+function displayItems() {
+    let itemsList = document.getElementById("itemsList");
+    itemsList.innerHTML = "";
+    items.forEach((item, index) => {
+        itemsList.innerHTML += `<div>
+            <h3>📌 ${item.name}</h3>
+            <p>${item.description}</p>
+            <p>📞 Contact: ${item.contact}</p>
+            <img src="${item.image}" alt="Lost Item">
+        </div>`;
+    });
+}
+
+
+
