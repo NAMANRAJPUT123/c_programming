@@ -674,10 +674,10 @@
 // You entered: naman rajput
 
 
-// #include<stdio.h>
-// int main(){
-//     printf("%d",printf("\tsummer\n"));
-//     return 0;
-// }
+#include<stdio.h>
+int main(){
+    printf("%d",printf("\tsummer\n"));
+    return 0;
+}
 //     summer
 // 8    
